@@ -144,6 +144,7 @@ export function createProfileService({ db, rules, today, model = null }) {
       min: 300,
       max: 900,
       category: categoryFor(latest.score, rules.score),
+      levels: rules.score.categories.toReversed(),
       calculatedOn: latest.calculated_on,
       rulesVersion: latest.rules_version,
       change: earlier ? { points: latest.score - earlier.score, since: earlier.calculated_on } : null,
