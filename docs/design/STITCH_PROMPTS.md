@@ -213,7 +213,7 @@ Two equally visible, full-width buttons: filled "Allow access" and outlined "Don
 ```text
 Design the worker Profile screen for FinID, opened from the profile picture, with a back arrow.
 
-Initials RK, Ravi Kumar, email. A simple list of rows with arrows: Personal details, Work details, Change password, Sharing and privacy. Then a switch for "Email me about new alerts". At the bottom, an outlined "Log out" button.
+Initials RK, Ravi Kumar, email. A simple list of rows with arrows: Personal details, Work details, Change password, Sharing and privacy. At the bottom, an outlined "Log out" button.
 ```
 
 ---
@@ -229,7 +229,7 @@ Heading: "Look up a FinID". One large search field with placeholder "FIN-XXXX" a
 
 Below, "Recent profiles" as a simple table: Name, FinID, Access, Last viewed, and an Open link.
 - Ravi Kumar, FIN-7K4P, "Access until 21 Jan 2027", 22 Dec 2026
-- Meena Joshi, FIN-3T9W, "Access ended", 10 Nov 2026
+- FIN-3T9W, name hidden, "Access ended", 10 Nov 2026
 - FIN-8Q2M, name hidden, "Waiting for worker", 21 Dec 2026
 ```
 
@@ -267,10 +267,11 @@ Design the lender History screen for FinID. Same sidebar, History selected.
 
 Heading: "Evaluation history". Search field "Search by name or FinID" and a risk filter: All, Low, Medium, High.
 
-Table: Date, Name, FinID, Score, Risk level, Repayment estimate, and an Open link. Four rows:
+Table: Date, Name, FinID, Score, Risk level, Repayment estimate, and an Open link. Five rows:
 - 22 Dec 2026, Ravi Kumar, FIN-7K4P, 712, Low, 82%
-- 10 Nov 2026, Meena Joshi, FIN-3T9W, 640, Medium, 67%
-- 2 Nov 2026, Imran Shaikh, FIN-6H1C, 548, High, 41%
+- 10 Nov 2026, name hidden, FIN-3T9W, "Access ended", and a dash for score, risk and estimate
+- 6 Nov 2026, Suresh Patil, FIN-7M2D, 640, Medium, 67%
+- 2 Nov 2026, Imran Shaikh, FIN-6H4C, 548, High, 41%
 - 28 Oct 2026, Lakshmi Devi, FIN-9B4X, "Not enough information", "Not available", "Not available"
 
 Risk level always shows a word and an icon, never color alone.
