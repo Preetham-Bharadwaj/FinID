@@ -33,6 +33,8 @@ test('dashboard with six months of data', async () => {
   const { body: alerts } = await worker.get('/api/worker/alerts').expect(200);
   const types = alerts.alerts.map((alert) => alert.type);
   for (const type of ['score_improved', 'payment_missed', 'low_activity']) assert.ok(types.includes(type), type);
+  const newest = alerts.alerts.find((alert) => alert.type === 'score_improved');
+  assert.match(newest.title, new RegExp(`up ${body.score.change.points} point`), 'the alert and the score page agree');
 });
 
 test('a score change is not shown without earlier history', async () => {

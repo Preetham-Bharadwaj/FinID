@@ -54,20 +54,32 @@ export function createProfileService({ db, rules, today, model = null }) {
        do update set score = excluded.score, factors = excluded.factors`,
       [workerId, result.score, rules.version, JSON.stringify(result.factors), date],
     );
-    const key = `score:${rules.version}:${date}`;
-    if (!previous || result.score <= previous.score) {
-      // The score can change again on the same day, for example after removing a wrong entry.
+    await saveScoreAlert(tx, workerId, result.score, date);
+  }
+
+  /** Compares with last month, like the change shown beside the score, so the two never disagree. */
+  async function saveScoreAlert(tx, workerId, score, date) {
+    const key = `score:${rules.version}:${monthOf(date)}`;
+    const { rows } = await tx.query(
+      `select score from score_history
+       where worker_id = $1 and rules_version = $2 and calculated_on < $3
+       order by calculated_on desc limit 1`,
+      [workerId, rules.version, `${monthOf(date)}-01`],
+    );
+    const earlier = rows[0]?.score;
+    if (earlier === undefined || score <= earlier) {
+      // The score can fall again in the same month, for example after removing a wrong entry.
       await tx.query('delete from alerts where worker_id = $1 and dedupe_key = $2', [workerId, key]);
-    } else {
-      const points = result.score - previous.score;
-      await addAlert(tx, workerId, {
-        type: 'score_improved',
-        title: `Your score went up ${points} ${points === 1 ? 'point' : 'points'}`,
-        message: `It moved from ${previous.score} to ${result.score}.`,
-        eventOn: date,
-        key,
-      });
+      return;
     }
+    const points = score - earlier;
+    await addAlert(tx, workerId, {
+      type: 'score_improved',
+      title: `Your score went up ${points} ${points === 1 ? 'point' : 'points'}`,
+      message: `It moved from ${earlier} to ${score}.`,
+      eventOn: date,
+      key,
+    });
   }
 
   async function saveAlerts(tx, workerId, records, date) {

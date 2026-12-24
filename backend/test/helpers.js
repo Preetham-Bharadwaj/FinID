@@ -90,6 +90,8 @@ export function createFakeAuth(db) {
     sendPasswordReset: async () => {},
     async setPassword(id, password) {
       for (const user of users.values()) if (user.id === id) user.password = password;
+      // Like Supabase: a new password ends every login of that person.
+      for (const [token, user] of tokens) if (user.id === id) tokens.delete(token);
     },
   };
 }

@@ -114,7 +114,11 @@ test('changing a password needs the current one, resetting needs a reset link', 
   const worker = await app.registerWorker();
   await worker.post('/api/auth/change-password', { currentPassword: 'wrong', newPassword: 'another-password' }).expect(400);
   await worker.post('/api/auth/reset-password', { newPassword: 'another-password' }).expect(403);
-  await worker.post('/api/auth/change-password', { currentPassword: PASSWORD, newPassword: 'another-password' }).expect(204);
+  const { body } = await worker
+    .post('/api/auth/change-password', { currentPassword: PASSWORD, newPassword: 'another-password' })
+    .expect(200);
+  await worker.get('/api/worker/profile').expect(401);
+  await app.as(body.session.accessToken).get('/api/worker/profile').expect(200);
 
   const reset = app.as(app.auth.startReset(worker.email));
   await reset.post('/api/auth/reset-password', { newPassword: 'third-password' }).expect(204);

@@ -30,6 +30,8 @@ Open http://localhost:4000/api/health. It should say `{"status":"ok"}`.
 npm run seed:demo
 ```
 
+Next, start the React app: see [the main README](../README.md).
+
 Never commit `.env`, and never put `SUPABASE_SERVICE_ROLE_KEY` or `DATABASE_URL` in the React app.
 
 ## Score, risk and loan rules
@@ -87,7 +89,7 @@ Anything that can be missing has a `status`: `available`, `unavailable` (with a 
 | `POST /api/auth/logout` | | |
 | `POST /api/auth/forgot-password` | `email` | Same answer for every email |
 | `POST /api/auth/reset-password` | `newPassword` | Use the token from the email link |
-| `POST /api/auth/change-password` | `currentPassword, newPassword` | |
+| `POST /api/auth/change-password` | `currentPassword, newPassword` | Ends every other login. Returns a new `session` |
 | `GET /api/me` | | Who is logged in, and their role |
 
 ### Worker
@@ -145,5 +147,6 @@ Tests need no setup: they use a small Postgres inside Node and a stand-in for Su
 
 - **Supabase, not MongoDB.** The first project documents said MongoDB; the owner chose Supabase.
 - **Email and password, not phone OTP.** OTP needs a paid SMS service. New emails are not confirmed yet.
+- **One app when hosted.** If `frontend/dist` exists, this server also shows the website.
 - **Rate limits are kept in memory,** so they reset on restart and are per server.
 - **Not built yet:** a model trained on real repayments, reports and exports, and real data connections.

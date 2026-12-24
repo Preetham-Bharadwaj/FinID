@@ -3,7 +3,7 @@ import { Eye, KeyRound, LogOut, User } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Button, Dialog, Field, Loaded, Notice, PageTitle, Panel } from '../components/ui.jsx';
-import { api, auth, post } from '../lib/api.js';
+import { api, auth } from '../lib/api.js';
 import { formatDate, todayInIndia } from '../lib/format.js';
 import { getSession, setSession } from '../lib/session.js';
 import { required, useForm } from '../lib/useForm.js';
@@ -16,7 +16,7 @@ function PasswordDialog({ onClose, onDone }) {
       ...required({ currentPassword: 'Type your current password.' })(values),
       ...(values.newPassword.length < 8 && { newPassword: 'Use at least 8 letters or numbers.' }),
     }),
-    submit: (values) => post('/auth/change-password', values),
+    submit: auth.changePassword,
     onSuccess: () => onDone('Your password is changed.'),
   });
   return (

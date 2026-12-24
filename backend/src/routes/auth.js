@@ -81,7 +81,10 @@ export function createAuthRoutes({ auth, accounts, schemas, limits, authenticate
       });
     }
     await auth.setPassword(req.user.userId, newPassword);
-    res.status(204).end();
+    // Supabase has now ended every login of this person. Start a new one for the device in use.
+    const renewed = await auth.signIn({ email: req.user.email, password: newPassword });
+    if (!renewed) throw new ApiError(503, 'AUTH_UNAVAILABLE', 'Your password is changed. Please log in again.');
+    await respondWithSession(res, 200, renewed);
   });
 
   return router;

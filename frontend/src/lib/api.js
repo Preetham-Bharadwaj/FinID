@@ -91,6 +91,10 @@ export const auth = {
   forgotPassword: (email) => send('/auth/forgot-password', { method: 'POST', body: { email } }),
   resetPassword: (token, newPassword) =>
     send('/auth/reset-password', { method: 'POST', body: { newPassword }, token }),
+  /** The server ends every old login, so this device continues with a new one. */
+  async changePassword(values) {
+    setSession(sessionFrom(await post('/auth/change-password', values)));
+  },
   async logOut() {
     const session = getSession();
     setSession(null);
