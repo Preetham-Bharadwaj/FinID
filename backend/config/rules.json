@@ -1,0 +1,43 @@
+{
+  "version": "demo-1",
+  "consistency": {
+    "minMonths": 3,
+    "consistentMaxVariation": 0.15,
+    "improvingMinGrowth": 0.1
+  },
+  "lowActivity": {
+    "minWeeksOfHistory": 4,
+    "lookbackWeeks": 8,
+    "shareOfUsual": 0.5
+  },
+  "score": {
+    "approved": false,
+    "minIncomeMonths": 3,
+    "minFactors": 3,
+    "factors": {
+      "incomeConsistency": { "weight": 30, "worst": 0.25, "best": 0 },
+      "payments": { "weight": 25, "worst": 0.7, "best": 1, "minRecords": 3 },
+      "workFrequency": { "weight": 20, "worst": 0, "best": 26 },
+      "rating": { "weight": 15, "worst": 4, "best": 5 },
+      "tenure": { "weight": 10, "worst": 0, "best": 60 }
+    },
+    "categories": [
+      { "min": 750, "label": "Strong" },
+      { "min": 650, "label": "Good" },
+      { "min": 500, "label": "Fair" },
+      { "min": 300, "label": "Building" }
+    ]
+  },
+  "risk": {
+    "approved": false,
+    "low": { "minScore": 700, "maxMissedPayments": 1 },
+    "medium": { "minScore": 550, "maxMissedPayments": 3 }
+  },
+  "loan": {
+    "approved": false,
+    "termMonths": 12,
+    "roundDownTo": 1000,
+    "low": { "incomeMultiple": 1.25, "yearlyRate": 14 },
+    "medium": { "incomeMultiple": 0.75, "yearlyRate": 18 }
+  }
+}
