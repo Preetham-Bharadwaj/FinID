@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { defaultRules } from '../src/domain/rules.js';
 import { RAVI, addDemoRecords } from '../src/services/demoData.js';
-import { TODAY, approvedRules, createTestApp } from './helpers.js';
+import { TODAY, approvedRules, createTestApp, draftRules } from './helpers.js';
 
 let app;
 before(async () => {
@@ -48,9 +47,9 @@ test('a score change is not shown without earlier history', async () => {
 });
 
 test('draft rules: everything works except the score', async () => {
-  const draft = await createTestApp({ rules: defaultRules });
+  const draft = await createTestApp({ rules: draftRules });
   const worker = await draft.registerWorker();
-  await addDemoRecords({ db: draft.db, workerId: worker.id, plan: RAVI, today: TODAY });
+  await addDemoRecords({ db: draft.db, workerId: worker.id, plan: RAVI, today: TODAY, rules: draftRules });
   const { body } = await worker.get('/api/worker/dashboard').expect(200);
   assert.deepEqual(body.score, { status: 'unavailable', reason: 'rules_not_approved' });
   assert.equal(body.income.average, 20000);

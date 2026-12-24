@@ -34,9 +34,9 @@ Never commit `.env`, and never put `SUPABASE_SERVICE_ROLE_KEY` or `DATABASE_URL`
 
 ## Score, risk and loan rules
 
-All weights and limits are in `config/rules.json`. The `score`, `risk` and `loan` sections have `"approved": false`, so those three show as unavailable. To switch one on, review its numbers and set `approved` to `true`. If you change any number later, also change `version`; score history is kept per version.
+All weights and limits are in `config/rules.json`. The owner approved the `demo-1` numbers below on 24 Dec 2026 for the prototype. They are demo rules, not tested against real repayments. Setting `approved` to `false` in the `score`, `risk` or `loan` section switches that part off. If you change any number, also change `version`; score history is kept per version.
 
-**Proposed score** (300 to 900). Each factor runs from 0 points at "worst" to full points at "best".
+**Score** (300 to 900). Each factor runs from 0 points at "worst" to full points at "best".
 
 | Factor | Weight | Worst | Best |
 | --- | --- | --- | --- |
@@ -48,9 +48,9 @@ All weights and limits are in `config/rules.json`. The `score`, `risk` and `loan
 
 It needs 3 finished months of income and at least 3 factors. A factor with no data is left out, so missing data never lowers a score. Labels: 750 Strong, 650 Good, 500 Fair, below that Building.
 
-**Proposed risk level:** Low is 700+ with at most 1 missed bill. Medium is 550+ with at most 3. Everything else is High.
+**Risk level:** Low is 700+ with at most 1 missed bill. Medium is 550+ with at most 3. Everything else is High.
 
-**Proposed loan suggestion,** always marked illustrative, over 12 months: Low is 1.25 × average monthly income at 14% a year, Medium is 0.75 × at 18%, High gets none.
+**Loan suggestion,** always marked illustrative, over 12 months: Low is 1.25 × average monthly income at 14% a year, Medium is 0.75 × at 18%, High gets none.
 
 **Already on, because they only describe records:** income is "Consistent" when months vary by 15% or less, and "Improving" when recent months are 10% higher. A low activity alert appears when the last week has less than half the usual work days.
 

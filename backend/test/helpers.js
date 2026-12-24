@@ -94,8 +94,13 @@ export function createFakeAuth(db) {
   };
 }
 
-export const approvedRules = structuredClone(defaultRules);
-for (const section of ['score', 'risk', 'loan']) approvedRules[section].approved = true;
+const withApproval = (approved) => {
+  const rules = structuredClone(defaultRules);
+  for (const section of ['score', 'risk', 'loan']) rules[section].approved = approved;
+  return rules;
+};
+export const approvedRules = withApproval(true);
+export const draftRules = withApproval(false);
 
 export const TODAY = '2026-12-24';
 export const PASSWORD = 'a-long-password';

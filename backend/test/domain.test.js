@@ -10,7 +10,7 @@ import { defaultRules } from '../src/domain/rules.js';
 import { calculateScore, categoryFor, classifyRisk, estimateRepayment, suggestLoan } from '../src/domain/scoring.js';
 import { addDays, addMonths, lastFullMonths, toIndiaDate, wholeMonthsBetween } from '../src/lib/dates.js';
 import { FINID_PATTERN, generateFinId } from '../src/lib/finid.js';
-import { TODAY, approvedRules } from './helpers.js';
+import { TODAY, approvedRules, draftRules } from './helpers.js';
 
 const MONTHS = ['2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'];
 const incomeOf = (amounts) =>
@@ -121,11 +121,9 @@ test('missing data is left out instead of lowering the score', () => {
 });
 
 test('nothing is scored or suggested until the rules are approved', () => {
-  const draft = structuredClone(approvedRules);
-  for (const section of ['score', 'risk', 'loan']) draft[section].approved = false;
-  assert.equal(calculateScore(indicatorsOf(full), draft.score).reason, 'rules_not_approved');
-  assert.equal(classifyRisk(800, { total: 5, missed: 0 }, draft.risk).reason, 'rules_not_approved');
-  assert.equal(suggestLoan({ status: 'available', level: 'Low' }, 20000, draft.loan).reason, 'rules_not_approved');
+  assert.equal(calculateScore(indicatorsOf(full), draftRules.score).reason, 'rules_not_approved');
+  assert.equal(classifyRisk(800, { total: 5, missed: 0 }, draftRules.risk).reason, 'rules_not_approved');
+  assert.equal(suggestLoan({ status: 'available', level: 'Low' }, 20000, draftRules.loan).reason, 'rules_not_approved');
 });
 
 test('risk and category boundaries', () => {
