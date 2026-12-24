@@ -2,15 +2,15 @@ import {
   calculateScore,
   categoryFor,
   classifyRisk,
-  estimateRepayment,
   suggestLoan,
 } from '../domain/scoring.js';
+import { estimateRepayment } from '../domain/repayment.js';
 import { buildIndicators, findLowActivity } from '../domain/indicators.js';
 import { unavailable } from '../domain/rules.js';
 import { addDays, monthOf } from '../lib/dates.js';
 
 /** Reads a worker's records, keeps the score and alerts current, and builds the figures both portals use. */
-export function createProfileService({ db, rules, today }) {
+export function createProfileService({ db, rules, today, model = null }) {
   async function loadRecords(source, workerId) {
     const query = async (text) => (await source.query(text, [workerId])).rows;
     const [profile] = await query('select work_started_on from worker_profiles where account_id = $1');
@@ -168,7 +168,7 @@ export function createProfileService({ db, rules, today }) {
         history,
         score,
         risk,
-        repaymentEstimate: estimateRepayment(),
+        repaymentEstimate: estimateRepayment(model, indicators, rules.score),
         loanSuggestion: suggestLoan(risk, indicators.income.average, rules.loan),
         lowActivity: findLowActivity(records.work, today(), rules.lowActivity),
       };

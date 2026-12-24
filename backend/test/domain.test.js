@@ -6,8 +6,9 @@ import {
   summariseIncome,
   summarisePayments,
 } from '../src/domain/indicators.js';
+import { estimateRepayment, loadModel, predict } from '../src/domain/repayment.js';
 import { defaultRules } from '../src/domain/rules.js';
-import { calculateScore, categoryFor, classifyRisk, estimateRepayment, suggestLoan } from '../src/domain/scoring.js';
+import { calculateScore, categoryFor, classifyRisk, suggestLoan } from '../src/domain/scoring.js';
 import { addDays, addMonths, lastFullMonths, toIndiaDate, wholeMonthsBetween } from '../src/lib/dates.js';
 import { FINID_PATTERN, generateFinId } from '../src/lib/finid.js';
 import { TODAY, approvedRules, draftRules } from './helpers.js';
@@ -149,6 +150,21 @@ test('loan suggestion is illustrative and absent for high risk', () => {
   assert.equal(suggestLoan({ status: 'available', level: 'High' }, 20000, approvedRules.loan).status, 'unavailable');
 });
 
-test('no repayment percentage is invented without a model', () => {
-  assert.deepEqual(estimateRepayment(), { status: 'unavailable', reason: 'model_not_configured' });
+test('the model gives the same answers as scikit-learn', () => {
+  const model = loadModel();
+  assert.equal(model.trainingData, 'synthetic');
+  for (const { input, probability } of model.examples) {
+    assert.ok(Math.abs(predict(model, input) - probability) < 1e-9);
+  }
+});
+
+test('the repayment estimate needs a model and every input', () => {
+  const estimate = (over, model = loadModel()) => estimateRepayment(model, indicatorsOf(over), approvedRules.score);
+  const result = estimate(full);
+  assert.ok(result.percent > 0 && result.percent < 100);
+  assert.equal(result.trainedOn, 'synthetic');
+  assert.deepEqual(estimate(full, null), { status: 'unavailable', reason: 'model_not_configured' });
+  for (const missing of [{ income: [] }, { work: [] }, { payments: [] }, { workStartedOn: null }]) {
+    assert.deepEqual(estimate({ ...full, ...missing }), { status: 'unavailable', reason: 'insufficient_data' });
+  }
 });

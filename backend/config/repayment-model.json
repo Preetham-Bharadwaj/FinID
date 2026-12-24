@@ -1,0 +1,112 @@
+{
+  "version": "demo-synthetic-1",
+  "type": "logistic_regression",
+  "trainingData": "synthetic",
+  "target": "All instalments of a 12 month loan repaid on time (made-up outcomes)",
+  "intercept": 0.9629894831117014,
+  "features": [
+    {
+      "name": "incomeVariation",
+      "unit": "standard deviation / average of monthly income",
+      "min": 0.0,
+      "max": 0.8,
+      "mean": 0.19484013452277477,
+      "scale": 0.13262442816746375,
+      "coefficient": -0.46514698396520493
+    },
+    {
+      "name": "onTimeShare",
+      "unit": "share of settled bills paid on time, 0 to 1",
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.8123864132555827,
+      "scale": 0.13345644436296714,
+      "coefficient": 0.36820999627399753
+    },
+    {
+      "name": "workDaysPerMonth",
+      "unit": "average days worked in active months",
+      "min": 1.0,
+      "max": 30.0,
+      "mean": 18.9303744165607,
+      "scale": 4.956448112262695,
+      "coefficient": 0.30527157661877785
+    },
+    {
+      "name": "rating",
+      "unit": "latest customer rating, 1 to 5",
+      "min": 1.0,
+      "max": 5.0,
+      "mean": 4.294476937517901,
+      "scale": 0.3881121152997671,
+      "coefficient": 0.22684088292266089
+    },
+    {
+      "name": "tenureMonths",
+      "unit": "months since work started",
+      "min": 0.0,
+      "max": 120.0,
+      "mean": 28.051760543122885,
+      "scale": 19.904471205068756,
+      "coefficient": 0.18735003450916618
+    }
+  ],
+  "testResultsOnMadeUpData": {
+    "borrowers": 1500,
+    "repaidShare": 0.706,
+    "rocAuc": 0.704,
+    "brierScore": 0.185
+  },
+  "examples": [
+    {
+      "input": {
+        "incomeVariation": 0.1909484445454855,
+        "onTimeShare": 0.7773813158488324,
+        "workDaysPerMonth": 9.271205639509844,
+        "rating": 4.607759618436723,
+        "tenureMonths": 8.320737241399032
+      },
+      "probability": 0.5701664699622757
+    },
+    {
+      "input": {
+        "incomeVariation": 0.35605854268433096,
+        "onTimeShare": 0.7287046985542929,
+        "workDaysPerMonth": 20.6949314742447,
+        "rating": 4.800108448393934,
+        "tenureMonths": 55.7831309441021
+      },
+      "probability": 0.6967575277905946
+    },
+    {
+      "input": {
+        "incomeVariation": 0.0906656309992786,
+        "onTimeShare": 0.8795557465432751,
+        "workDaysPerMonth": 14.517565453326196,
+        "rating": 5.0,
+        "tenureMonths": 30.026460160105152
+      },
+      "probability": 0.8419534020753778
+    },
+    {
+      "input": {
+        "incomeVariation": 0.10769357040567318,
+        "onTimeShare": 0.6675171144236881,
+        "workDaysPerMonth": 14.6003352335247,
+        "rating": 4.014710536792458,
+        "tenureMonths": 14.4270270505015
+      },
+      "probability": 0.577004194500478
+    },
+    {
+      "input": {
+        "incomeVariation": 0.1496397052633256,
+        "onTimeShare": 0.9406823790295913,
+        "workDaysPerMonth": 21.49363942277227,
+        "rating": 4.293458648731536,
+        "tenureMonths": 38.97757439386108
+      },
+      "probability": 0.8501283297442118
+    }
+  ]
+}

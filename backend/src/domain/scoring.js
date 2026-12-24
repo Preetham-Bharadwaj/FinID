@@ -91,8 +91,3 @@ export function suggestLoan(risk, averageIncome, rules) {
     note: 'Based on demo rules. This is not a loan offer or approval.',
   };
 }
-
-/** The Python model is a later step. Until it exists we never make up a percentage. */
-export function estimateRepayment() {
-  return unavailable('model_not_configured');
-}

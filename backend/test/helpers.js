@@ -105,10 +105,10 @@ export const draftRules = withApproval(false);
 export const TODAY = '2026-12-24';
 export const PASSWORD = 'a-long-password';
 
-export async function createTestApp({ rules = approvedRules, today = () => TODAY } = {}) {
+export async function createTestApp({ rules = approvedRules, today = () => TODAY, model } = {}) {
   const db = await createTestDb();
   const auth = createFakeAuth(db);
-  const api = request(createApp({ db, auth, rules, today, trustProxy: 1 }));
+  const api = request(createApp({ db, auth, rules, today, model, trustProxy: 1 }));
 
   const as = (token) => {
     const call = (method) => (path, body) => {

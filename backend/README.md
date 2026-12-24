@@ -54,7 +54,17 @@ It needs 3 finished months of income and at least 3 factors. A factor with no da
 
 **Already on, because they only describe records:** income is "Consistent" when months vary by 15% or less, and "Improving" when recent months are 10% higher. A low activity alert appears when the last week has less than half the usual work days.
 
-The repayment estimate is always `unavailable` for now. It needs a trained model, and we never make up a percentage.
+**Repayment estimate.** A separate logistic regression, trained by `ml/train.py` and saved in `config/repayment-model.json`. We have no real repayment data, so it is trained on **made-up borrowers**, and the API says so in every result. Its test results (ROC AUC 0.70, on made-up data) say nothing about real people. It needs all five inputs: income, bills, work days, rating and work history. If one is missing, or the model file is, the estimate is `unavailable`. It never uses the score, and the score never uses it.
+
+To train it again (needs Python 3.11 or newer):
+
+```bash
+pip install -r ml/requirements.txt
+```
+
+```bash
+python ml/train.py
+```
 
 ## API
 
@@ -129,11 +139,11 @@ npm test
 npm run lint
 ```
 
-Tests need no setup: they use a small Postgres inside Node and a stand-in for Supabase login. To use your own local Postgres, set `TEST_DATABASE_URL`. **That database is erased.**
+Tests need no setup: they use a small Postgres inside Node and a stand-in for Supabase login. To use your own local Postgres, set `TEST_DATABASE_URL` and run `npm run test:postgres`. **That database is erased.**
 
 ## Choices worth knowing
 
 - **Supabase, not MongoDB.** The first project documents said MongoDB; the owner chose Supabase.
 - **Email and password, not phone OTP.** OTP needs a paid SMS service. New emails are not confirmed yet.
 - **Rate limits are kept in memory,** so they reset on restart and are per server.
-- **Not built yet:** the Python repayment model, reports and exports, and real data connections.
+- **Not built yet:** a model trained on real repayments, reports and exports, and real data connections.

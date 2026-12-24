@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+import { loadModel } from './domain/repayment.js';
 import { defaultRules } from './domain/rules.js';
 import { ApiError } from './lib/errors.js';
 import { toIndiaDate } from './lib/dates.js';
@@ -22,12 +23,13 @@ export function createApp({
   db,
   auth,
   rules = defaultRules,
+  model = loadModel(),
   today = () => toIndiaDate(new Date()),
   corsOrigins = [],
   trustProxy = 0,
 }) {
   const accounts = createAccountService({ db, auth });
-  const profiles = createProfileService({ db, rules, today });
+  const profiles = createProfileService({ db, rules, today, model });
   const consents = createConsentService({ db, profiles, today });
   const worker = createWorkerService({ db, profiles, rules, today });
   const lender = createLenderService({ db, profiles, consents });

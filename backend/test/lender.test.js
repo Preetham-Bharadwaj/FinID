@@ -57,8 +57,19 @@ test('with permission the lender sees score, risk, estimate and suggestion separ
   assert.equal(body.payments.missed, 1);
   assert.equal(body.score.status, 'available');
   assert.ok(['Low', 'Medium', 'High'].includes(body.risk.level));
-  assert.deepEqual(body.repaymentEstimate, { status: 'unavailable', reason: 'model_not_configured' });
+  assert.ok(Number.isInteger(body.repaymentEstimate.percent));
+  assert.match(body.repaymentEstimate.note, /made-up data/);
   assert.equal(body.loanSuggestion.illustrative, true);
+});
+
+test('without a model the rest of the profile still works', async () => {
+  const offline = await createTestApp({ model: null });
+  const [worker, lender] = [await offline.registerWorker(), await offline.registerLender()];
+  await share(worker, lender);
+  const { body } = await profileOf(lender, worker.finId).expect(200);
+  assert.deepEqual(body.repaymentEstimate, { status: 'unavailable', reason: 'model_not_configured' });
+  assert.equal(body.identity.fullName, 'Ravi Kumar');
+  await offline.close();
 });
 
 test('only the kinds of information the worker allowed are sent', async () => {
